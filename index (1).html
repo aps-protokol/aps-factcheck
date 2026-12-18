@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АПС-Фактчек — протокол проверки текстов</title>
+<style>
+  body { font-family: Georgia, serif; margin: 0; background: #faf8f4; color: #2b2b2b; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  header { background: #2b2b2b; color: #faf8f4; padding: 48px 0; }
+  header h1 { font-size: 30px; margin: 0 0 14px; }
+  header p { font-size: 18px; margin: 0; opacity: 0.9; }
+  nav { background: #e8e2d6; padding: 12px 0; }
+  nav a { margin-right: 14px; color: #2b2b2b; text-decoration: none; }
+  section { padding: 32px 0; }
+  h2 { font-size: 22px; color: #8b2635; }
+  .btn { display: inline-block; background: #8b2635; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 4px; margin: 4px 8px 4px 0; }
+  .ghost { color: #8b2635; }
+  .note { font-size: 14px; color: #6b6b6b; border-top: 1px solid #ddd8cd; padding-top: 16px; margin-top: 24px; }
+  footer { background: #2b2b2b; color: #b5b0a6; font-size: 12px; padding: 20px 0; margin-top: 40px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>АПС-Фактчек</h1>
+    <p>Протокол проверки текстов: якорь — статус — журнал прогнозов</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="protokol.html">Протокол</a>
+    <a href="registry/index.html">Реестр проверок</a>
+    <a href="cases.html">Кейсы</a>
+    <a href="about.html">О методе</a>
+    <a href="submit.html">Прислать проверку</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section>
+  <h2>Что это</h2>
+  <p>И нейросети, и люди, и СМИ уверенно сообщают факты, цитаты и даты — которые оказываются выдуманными. Традиционный фактчекинг отвечает: «найдите первоисточник». Но он не отвечает на главный вопрос: <em>как отличить уверенную подмену от настоящего факта, пока не сверился</em>.</p>
+  <p>АПС-Фактчек — протокол из метода Архитектуры Психических Состояний: каждый спорный узел текста привязывается к проверяемому <span class="ghost">якорю</span> (первоисточник, документ, дата), получает статус — <b>CANON</b> (подтверждено), <b>PENDING</b> (не проверено) или <b>ПРИЗРАК</b> (выдумка) — и попадает в публичный реестр с кликабельными источниками. Проверил — и можешь убедиться сам, одним кликом.</p>
+  <p>Метод не заменяет живого проверяющего: ядро протокола — человек с якорями, а не машина. Автоматический «чекер» здесь не появится принципиально: проверка без человека — это имитация аудита, и именно от неё протокол предостерегает.</p>
+</section>
+
+<section>
+  <h2>Кейсы из реестра</h2>
+  <ul>
+    <li><b>«Паддингтон»</b> — как эксперт-судья сам незаметно становится соавтором текста, который проверяет: имитация аудита, пойманная по процедуре.</li>
+    <li><b>Десница и шуйца</b> — устойчивая «всезнающая» деталь, которой нет ни в одном первоисточнике, но которая воспроизводится уже десятилетиями.</li>
+    <li><b>Булгаков и «поросёнок»</b> — цитата, которой не было: как узнаваемая фраза рождается из обрывка и живёт своей жизнью.</li>
+  </ul>
+  <p><span class="note" style="border-top:none; padding-top:0; margin-top:0;">Полные разборы — в разделе «Реестр проверок».</span></p>
+</section>
+
+<section>
+  <h2>Прислать свою проверку</h2>
+  <p>Реестр открыт: любой может прислать проверку по протоколу — с якорями и статусами. Опубликованное получает имя автора и ссылку на источники; непроверяемое возвращается с объяснением, почему.</p>
+  <a class="btn" href="mailto:drivern@mail.ru?subject=Проверка%20по%20протоколу%20АПС">Прислать проверку</a>
+  <p class="note">Формат заявки и правила публикации — на странице <a class="ghost" href="submit.html">«Прислать проверку»</a>.</p>
+</section>
+
+<section>
+  <h2>Родственный проект</h2>
+  <p>АПС-Фактчек вырос из метода <b>Архитектуры Психических Состояний</b> — протокольной прозы, которая описывает состояния сознания как систему с якорями, статусами и переключателями. Оригинальный метод и его паспорта живут на сайте <a class="ghost" href="https://aps-protokol.ru">aps-protokol.ru</a>.</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    АПС-Фактчек · Александр Нестеренко · 2026 · aps-factcheck.ru
+  </div>
+</footer>
+
+</body>
+</html>
