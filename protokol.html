@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Протокол АПС для проверок текстов: якоря на первоисточники, три статуса утверждений, формат проверки.">
+<title>Протокол — АПС-ФАКТЧЕК</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --text: #2b2b2b;
+    --accent: #8b2635;
+    --panel: #e8e2d6;
+    --muted: #6b6b6b;
+    --line: #ddd8cd;
+    --footer-bg: #2b2b2b;
+    --footer-text: #b5b0a6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--footer-bg);
+    color: #faf8f4;
+    padding: 28px 20px;
+  }
+  header .site-name {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  header .site-name span { color: var(--panel); }
+  header .site-name a { color: #faf8f4; text-decoration: none; }
+  header .tagline {
+    color: var(--footer-text);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  nav {
+    background: var(--panel);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
+  h1 {
+    color: var(--accent);
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 22px;
+    margin: 36px 0 14px;
+    font-weight: normal;
+  }
+  main p { margin-bottom: 14px; font-size: 17px; }
+  .lead { font-size: 19px; }
+  ul.list { margin: 16px 0 16px 22px; }
+  ul.list li { margin-bottom: 10px; font-size: 17px; }
+  .status {
+    display: inline-block;
+    font-weight: bold;
+    color: var(--accent);
+  }
+  .card {
+    background: var(--panel);
+    padding: 20px;
+    margin: 18px 0;
+    border-left: 3px solid var(--accent);
+  }
+  .card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    font-weight: normal;
+  }
+  .card .verdict {
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  code {
+    font-family: 'Courier New', monospace;
+    background: var(--panel);
+    padding: 1px 6px;
+    font-size: 15px;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 30px;
+  }
+  .cta-block {
+    background: var(--panel);
+    padding: 24px 20px;
+    margin-top: 40px;
+    border-top: 3px solid var(--accent);
+  }
+  .cta-block h2 { margin-top: 0; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #faf8f4;
+    text-decoration: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .btn:hover { background: #6e1d29; }
+  footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    margin-top: 60px;
+  }
+  footer a { color: var(--panel); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-name"><a href="index.html">APS<span>-</span>FACTCHECK</a></div>
+  <div class="tagline">Реестр проверок текстов по методу АПС</div>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="protokol.html">Протокол</a>
+  <a href="registry/index.html">Реестр проверок</a>
+  <a href="cases.html">Кейсы</a>
+  <a href="about.html">О методе</a>
+  <a href="submit.html">Прислать проверку</a>
+</nav>
+
+<main>
+
+  <h1>Протокол</h1>
+
+  <p class="lead">Протокол — это правила, по которым текст проходит проверку.
+  Правил немного, и все они служат одному: утверждение должно опираться
+  на первоисточник, а не на пересказ первоисточника.</p>
+
+  <h2>Якорь</h2>
+
+  <p>Якорь — это ссылка, на которую держится проверка. Требования к якорю
+  жёсткие, потому что от него зависит всё:</p>
+
+  <ul class="list">
+    <li>Якорь ведёт на <b>первоисточник</b>: архив, официальную публикацию,
+        скан документа, запись выступления, страницу книги.</li>
+    <li>Пересказ первоисточника — статья «об этом», пост, заметка —
+        якорем не считается. Он может привести к якорю, но сам им не является.</li>
+    <li>Ссылка должна открываться без регистраций и подписок — если
+        первоисточник заперт за платным входом, указывается его печатное
+        издание: название, год, страница.</li>
+  </ul>
+
+  <h2>Три статуса</h2>
+
+  <div class="card">
+    <h3><span class="status">CANON</span> — подтверждено</h3>
+    <p>Утверждение совпадает с первоисточником: событие было, цитата точна,
+    дата и имя верны. Якорь это показывает без усилий со стороны читателя.</p>
+    <p class="verdict">верdict: CANON · якорь: [ссылка]</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="status">PENDING</span> — не подтверждено и не опровергнуто</h3>
+    <p>Первоисточника найти не удалось — но и того, что утверждение ложно,
+    тоже нет. Это честная позиция: отсутствие подтверждения — не опровержение.
+    Утверждение остаётся открытым, поиск продолжается.</p>
+    <p class="verdict">верdict: PENDING · поиск: [что предпринято]</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="status">ПРИЗРАК</span> — выдумано</h3>
+    <p>Найдено прямое опровержение: первоисточник говорит иное, документ
+    датирован иначе, цитируемый человек таких слов не произносил. Имя
+    «призрак» — от первых проверок: утверждение, которое ходит по рукам,
+    не существуя нигде, кроме рук.</p>
+    <p class="verdict">верdict: ПРИЗРАК · якорь: [ссылка на опровержение]</p>
+  </div>
+
+  <h2>Формат записи</h2>
+
+  <p>Каждая проверка в реестре занимает одну запись, собранную так:</p>
+
+  <ul class="list">
+    <li><b>Утверждение</b> — дословно или в сжатии, но без искажения смысла.</li>
+    <li><b>Источник утверждения</b> — где оно опубликовано, кем и когда.</li>
+    <li><b>Вердикт</b> — один из трёх статусов.</li>
+    <li><b>Якорь</b> — ссылка на первоисточник или описание поиска.</li>
+    <li><b>Подпись проверившего</b> — имя, под которым проверка публикуется.</li>
+  </ul>
+
+  <p>Слишком длинное обоснование — сигнал, что якорь найден плохо. Хороший
+  якорь говорит сам за себя: читатель открывает ссылку и видит всё своими
+  глазами. Комментарий проверившего нужен только тогда, когда первоисточник
+  и утверждение расходятся в деталях — тогда эти детали и описываются.</p>
+
+  <h2>Границы метода</h2>
+
+  <p>Протокол проверяет <b>факты</b>: события, даты, имена, цитаты. Он не
+  проверяет оценки, мнения, прогнозы и вкусы — им просто нечего сверять
+  с первоисточником. Утверждение «картина написана в 1889 году» — предмет
+  проверки. Утверждение «картина прекрасна» — предмет разговоров, не реестра.</p>
+
+  <div class="cta-block">
+    <h2>Протокол прочли — пора проверять</h2>
+    <p>Возьмите любой текст, найдите в нём спорное утверждение и попробуйте
+    найти якорь. Даже неудачный поиск — уже работа по методу.</p>
+    <a class="btn" href="submit.html">Прислать проверку</a>
+  </div>
+
+  <p class="note">Метод разработан в рамках проекта АПС (авторская протокольная проза).
+  Родственный сайт: <a href="https://aps-protokol.ru">aps-protokol.ru</a></p>
+
+</main>
+
+<footer>
+  АПС-ФАКТЧЕК · Реестр проверок по методу АПС · 2026<br>
+  <a href="https://aps-protokol.ru">aps-protokol.ru</a>
+</footer>
+
+</body>
+</html>
