@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Правила подачи проверки в реестр АПС-ФАКТЧЕК: как оформить якоря и статусы, чтобы проверку опубликовали.">
+<title>Прислать проверку — АПС-ФАКТЧЕК</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --text: #2b2b2b;
+    --accent: #8b2635;
+    --panel: #e8e2d6;
+    --muted: #6b6b6b;
+    --line: #ddd8cd;
+    --footer-bg: #2b2b2b;
+    --footer-text: #b5b0a6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--footer-bg);
+    color: #faf8f4;
+    padding: 28px 20px;
+  }
+  header .site-name {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  header .site-name span { color: var(--panel); }
+  header .tagline {
+    color: var(--footer-text);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  header a { color: #faf8f4; text-decoration: none; }
+  nav {
+    background: var(--panel);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
+  h1 {
+    color: var(--accent);
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 22px;
+    margin: 36px 0 14px;
+    font-weight: normal;
+  }
+  main p { margin-bottom: 14px; font-size: 17px; }
+  .lead { font-size: 19px; }
+  ol.steps { margin: 20px 0 20px 22px; }
+  ol.steps li { margin-bottom: 14px; font-size: 17px; }
+  ol.steps b { color: var(--accent); }
+  ul.rules { margin: 16px 0 16px 22px; }
+  ul.rules li { margin-bottom: 10px; font-size: 17px; }
+  .status {
+    display: inline-block;
+    font-weight: bold;
+    color: var(--accent);
+  }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 30px;
+  }
+  .cta-block {
+    background: var(--panel);
+    padding: 24px 20px;
+    margin-top: 40px;
+    border-top: 3px solid var(--accent);
+  }
+  .cta-block h2 { margin-top: 0; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #faf8f4;
+    text-decoration: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .btn:hover { background: #6e1d29; }
+  footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    margin-top: 60px;
+  }
+  footer a { color: var(--panel); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-name"><a href="index.html">APS<span>-</span>FACTCHECK</a></div>
+  <div class="tagline">Реестр проверок текстов по методу АПС</div>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="protokol.html">Протокол</a>
+  <a href="registry/index.html">Реестр проверок</a>
+  <a href="cases.html">Кейсы</a>
+  <a href="about.html">О методе</a>
+  <a href="submit.html">Прислать проверку</a>
+</nav>
+
+<main>
+
+  <h1>Прислать проверку</h1>
+
+  <p class="lead">Реестр открыт для авторов. Если вы проверили текст по протоколу АПС —
+  с якорями на первоисточники — присылайте свою работу. Опубликованную проверку
+  подпишем вашим именем.</p>
+
+  <h2>Как подготовить проверку</h2>
+
+  <ol class="steps">
+    <li><b>Выберите текст.</b> Подойдёт любой опубликованный текст: статья,
+        пост, эссе, цитата, пошедшая по рукам. Проверять можно и своё
+        собственное — это не запрещено, а полезно.</li>
+    <li><b>Выделите спорные утверждения.</b> Не всё подряд, а только то,
+        что можно проверить: события, цитаты, имена, даты, приписанные
+        кому-то слова.</li>
+    <li><b>Найдите якорь для каждого.</b> Якорь — ссылка на первоисточник:
+        архив, официальную публикацию, скан книги, протокол. Ссылка на
+        чужой пересказ якорем не считается.</li>
+    <li><b>Присвойте статус.</b> <span class="status">CANON</span> — подтверждено
+        первоисточником. <span class="status">PENDING</span> — подтверждение не
+        найдено, но и опровержения нет. <span class="status">ПРИЗРАК</span> —
+        установлено, что утверждение выдумано.</li>
+    <li><b>Оформите по протоколу.</b> Формат описан на странице
+        «Протокол». Проверка без якорей к публикации не принимается —
+        это единственное непреложное правило.</li>
+  </ol>
+
+  <h2>Чего в проверке быть не должно</h2>
+
+  <ul class="rules">
+    <li>Оценок вместо вердиктов. «Текст плохой» — не проверка;
+        «утверждение о событии не подтверждается» — проверка.</li>
+    <li>Якорей на анонимные пересказы и форумы без первоисточника.</li>
+    <li>Домыслов о намерениях автора. Реестр проверяет факты, а не мотивы.</li>
+    <li>Чернового текста «как есть». Работа должна быть вычитана.</li>
+  </ul>
+
+  <h2>Куда присылать</h2>
+
+  <p>Пришлите проверку письмом на почту реестра: в теме — название текста,
+  в письме — сама проверка с якорями (ссылками прямо в тексте) и ваш подпись,
+  под которой публиковать. Если формат по протоколу пока не сошёлся —
+  присылайте всё равно: разберём вместе, это тоже часть метода.</p>
+
+  <div class="cta-block">
+    <h2>Готовы?</h2>
+    <p>Кнопка ниже откроет письмо с готовой темой — останется вставить текст.</p>
+    <a class="btn" href="mailto:drivern@mail.ru?subject=Проверка по протоколу АПС">Прислать проверку</a>
+  </div>
+
+  <p class="note">Метод разработан в рамках проекта АПС (авторская протокольная проза).
+  Родственный сайт: <a href="https://aps-protokol.ru">aps-protokol.ru</a></p>
+
+</main>
+
+<footer>
+  АПС-ФАКТЧЕК · Реестр проверок по методу АПС · 2026<br>
+  <a href="https://aps-protokol.ru">aps-protokol.ru</a>
+</footer>
+
+</body>
+</html>
