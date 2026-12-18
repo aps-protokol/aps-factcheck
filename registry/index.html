@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Реестр проверок АПС-ФАКТЧЕК: записи со статусами CANON, PENDING и ПРИЗРАК, каждая с якорем на первоисточник.">
+<title>Реестр проверок — АПС-ФАКТЧЕК</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --text: #2b2b2b;
+    --accent: #8b2635;
+    --panel: #e8e2d6;
+    --muted: #6b6b6b;
+    --line: #ddd8cd;
+    --footer-bg: #2b2b2b;
+    --footer-text: #b5b0a6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--footer-bg);
+    color: #faf8f4;
+    padding: 28px 20px;
+  }
+  header .site-name {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  header .site-name span { color: var(--panel); }
+  header .site-name a { color: #faf8f4; text-decoration: none; }
+  header .tagline {
+    color: var(--footer-text);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  nav {
+    background: var(--panel);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
+  h1 {
+    color: var(--accent);
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 22px;
+    margin: 36px 0 14px;
+    font-weight: normal;
+  }
+  main p { margin-bottom: 14px; font-size: 17px; }
+  .lead { font-size: 19px; }
+  .entry {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    padding: 20px;
+    margin: 22px 0;
+  }
+  .entry .claim {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .entry .meta {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .entry .verdict-line {
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    padding: 10px 12px;
+    background: var(--panel);
+    margin-top: 12px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--muted);
+  }
+  .badge.canon { color: #1e6b34; border-color: #1e6b34; }
+  .badge.pending { color: #8a6d1a; border-color: #8a6d1a; }
+  .badge.ghost { color: var(--accent); border-color: var(--accent); }
+  .entry a { color: var(--accent); }
+  .empty-note {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 30px;
+  }
+  .cta-block {
+    background: var(--panel);
+    padding: 24px 20px;
+    margin-top: 40px;
+    border-top: 3px solid var(--accent);
+  }
+  .cta-block h2 { margin-top: 0; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #faf8f4;
+    text-decoration: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .btn:hover { background: #6e1d29; }
+  footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    margin-top: 60px;
+  }
+  footer a { color: var(--panel); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-name"><a href="index.html">APS<span>-</span>FACTCHECK</a></div>
+  <div class="tagline">Реестр проверок текстов по методу АПС</div>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="protokol.html">Протокол</a>
+  <a href="index.html">Реестр проверок</a>
+  <a href="cases.html">Кейсы</a>
+  <a href="about.html">О методе</a>
+  <a href="submit.html">Прислать проверку</a>
+</nav>
+
+<main>
+
+  <h1>Реестр проверок</h1>
+
+  <p class="lead">Здесь живут проверки: каждая запись — одно утверждение,
+  один вердикт, один якорь. Реестр пополняется по мере поступления
+  проверок от авторов.</p>
+
+  <h2>Образцовые записи</h2>
+
+  <p>Пока проверок от авторов нет, реестр открывается тремя учебными
+  записями — они показывают, как выглядит работа по протоколу. Все три
+  придуманы для образца и помечены как учебные: их не нужно принимать
+  за настоящие проверки.</p>
+
+  <div class="entry">
+    <span class="badge canon">CANON</span>
+    <p class="claim">«Первая строка „Евгения Онегина“ — „Мой дядя самых
+    честных правил“».</p>
+    <p class="meta">Источник утверждения: школьные пересказы, соцсети.
+    Учебная запись-образец.</p>
+    <p>Пушкинский текст — первоисточник; строка совпадает дословно
+    в первой главе романа.</p>
+    <p class="verdict-line">verdict: CANON · якорь: [ссылка на полный текст
+    романа в академическом собрании]</p>
+  </div>
+
+  <div class="entry">
+    <span class="badge pending">PENDING</span>
+    <p class="claim">«Автору метода в детстве не было с кем перепутаться —
+    братьев и сестёр у него не было».</p>
+    <p class="meta">Источник утверждения: личный рассказ. Учебная
+    запись-образец.</p>
+    <p>Подтверждающего документа найти не удалось — семейные архивы
+    не оцифрованы; опровержения тоже нет. Позиция честная: открытая.</p>
+    <p class="verdict-line">verdict: PENDING · поиск: [что предпринято:
+    запрос семейных материалов]</p>
+  </div>
+
+  <div class="entry">
+    <span class="badge ghost">ПРИЗРАК</span>
+    <p class="claim">«Классику отличает от графомана отсутствие опечаток».</p>
+    <p class="meta">Источник утверждения: сетевые споры о литературе.
+    Учебная запись-образец.</p>
+    <p>Утверждение разваливается при первой проверке: в прижизненных
+    изданиях классиков опечатки есть — набор никогда не был безгрешным.
+    Красивое правило выдумано задним числом.</p>
+    <p class="verdict-line">verdict: ПРИЗРАК · якорь: [ссылка на факсимиле
+    прижизненного издания с опечатками]</p>
+  </div>
+
+  <h2>Как читать записи</h2>
+
+  <p>Каждая запись отвечает на четыре вопроса: что утверждается, где
+  утверждение ходит, какой вердикт вынесен и на чём он держится. Якоры
+  в учебных записях указаны описательно — в настоящих проверках это
+  будут живые ссылки.</p>
+
+  <p class="empty-note">Раздел будет пополняться. Первые настоящие проверки
+  — по протоколу, с якорями и подписями проверивших — появятся здесь
+  по мере подачи.</p>
+
+  <div class="cta-block">
+    <h2>Ваша запись может быть следующей</h2>
+    <p>Протокол короткий, правила три, статуса три. Одна проверка —
+    и ваше имя в реестре.</p>
+    <a class="btn" href="submit.html">Прислать проверку</a>
+  </div>
+
+  <p class="note">Метод разработан в рамках проекта АПС (авторская протокольная проза).
+  Родственный сайт: <a href="https://aps-protokol.ru">aps-protokol.ru</a></p>
+
+</main>
+
+<footer>
+  АПС-ФАКТЧЕК · Реестр проверок по методу АПС · 2026<br>
+  <a href="https://aps-protokol.ru">aps-protokol.ru</a>
+</footer>
+
+</body>
+</html>
