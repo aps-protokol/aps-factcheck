@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -57,4 +57,152 @@
   nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
   h1 {
-    color:
+    color: var(--accent);
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 22px;
+    margin: 36px 0 14px;
+    font-weight: normal;
+  }
+  main p { margin-bottom: 14px; font-size: 17px; }
+  .lead { font-size: 19px; }
+  ul.list { margin: 16px 0 16px 22px; }
+  ul.list li { margin-bottom: 10px; font-size: 17px; }
+  blockquote {
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-style: italic;
+    font-size: 18px;
+  }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 30px;
+  }
+  .cta-block {
+    background: var(--panel);
+    padding: 24px 20px;
+    margin-top: 40px;
+    border-top: 3px solid var(--accent);
+  }
+  .cta-block h2 { margin-top: 0; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #faf8f4;
+    text-decoration: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .btn:hover { background: #6e1d29; }
+  footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    margin-top: 60px;
+  }
+  footer a { color: var(--panel); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-name"><a href="index.html">APS<span>-</span>FACTCHECK</a></div>
+  <div class="tagline">Реестр проверок текстов по методу АПС</div>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="protokol.html">Протокол</a>
+  <a href="registry/index.html">Реестр проверок</a>
+  <a href="cases.html">Кейсы</a>
+  <a href="about.html">О методе</a>
+  <a href="submit.html">Прислать проверку</a>
+</nav>
+
+<main>
+
+  <h1>О методе</h1>
+
+  <p class="lead">АПС — авторская протокольная проза. Метод, в котором текст
+  собирается по правилам, а каждое утверждение несёт свою опору: ссылку
+  на первоисточник. Реестр АПС-ФАКТЧЕК — практическое продолжение этого
+  подхода, обращённое к чужим текстам.</p>
+
+  <h2>Откуда взялся метод</h2>
+
+  <p>АПС вырос из простого наблюдения: проза, претендующая на достоверность,
+  редко показывает, на чём она стоит. Автор пишет «было так» — и читателю
+  остаётся либо верить, либо спорить на веру. Протокольная проза меняет
+  устройство текста: события, даты, цитаты снабжаются якорями — ссылками
+  на первоисточники, — и доверие перестаёт быть вопросом веры. Читатель
+  открывает якорь и проверяет сам.</p>
+
+  <blockquote>Текст, который сам показывает свою опору, не нуждается
+  в заверениях. Якорь громче любого «поверьте мне».</blockquote>
+
+  <h2>Что появилось раньше</h2>
+
+  <p>Метод прошёл несколько версий — от первых опытов протокольной прозы
+  до технических решений, задеплонированных и подтверждённых
+  свидетельствами на интеллектуальную собственность. Часть материалов
+  опубликована на <a href="https://aps-protokol.ru">aps-protokol.ru</a>,
+  часть готовится к публикации. Реестр фактчека — та же архитектура,
+  развёрнутая наружу: не автор снабжает якорями свой текст, а проверяющий
+  снабжает якорями чужой.</p>
+
+  <h2>Чем реестр отличается от обычного фактчека</h2>
+
+  <ul class="list">
+    <li><b>Якорь обязателен.</b> Проверка без ссылки на первоисточник
+        не публикуется — независимо от того, насколько убедительно
+        она написана.</li>
+    <li><b>Три статуса, а не два.</b> Между «подтверждено» и «опровергнуто»
+        стоит честный PENDING: не найдено подтверждения — не значит, что
+        ложь. Реестр не путает отсутствие доказательства с доказательством
+        отсутствия.</li>
+    <li><b>Факты, не мотивы.</b> Реестр не оценивает авторов и не угадывает
+        их намерения. Предмет проверки — утверждение, и только оно.</li>
+    <li><b>Открытость.</b> Метод описан полностью, протокол опубликован,
+        любая проверка может быть повторена любым человеком по тем же
+        якорям.</li>
+  </ul>
+
+  <h2>Кому это нужно</h2>
+
+  <p>Тому, кто читает и устал от текстов без опоры. Тому, кто пишет
+  и хочет, чтобы его прозу можно было проверить, а не только принять
+  на веру. И тому, кто просто хочет потренировать редкое умение —
+  отличать утверждение от пересказа утверждения. Это умение в наше время
+  стоит дороже любого другого навыка чтения.</p>
+
+  <div class="cta-block">
+    <h2>Попробуйте сами</h2>
+    <p>Прочитайте протокол — он короткий. Потом возьмите любой текст
+    и проверьте одно утверждение. Одного раза хватит, чтобы понять метод.</p>
+    <a class="btn" href="protokol.html">Читать протокол</a>
+  </div>
+
+  <p class="note">Метод разработан в рамках проекта АПС (авторская протокольная проза).
+  Родственный сайт: <a href="https://aps-protokol.ru">aps-protokol.ru</a></p>
+
+</main>
+
+<footer>
+  АПС-ФАКТЧЕК · Реестр проверок по методу АПС · 2026<br>
+  <a href="https://aps-protokol.ru">aps-protokol.ru</a>
+</footer>
+
+</body>
+</html>
