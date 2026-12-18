@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Кейсы АПС-ФАКТЧЕК: как ходят призраки — разборы проверок по шагам, от утверждения до якоря.">
+<title>Кейсы — АПС-ФАКТЧЕК</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --text: #2b2b2b;
+    --accent: #8b2635;
+    --panel: #e8e2d6;
+    --muted: #6b6b6b;
+    --line: #ddd8cd;
+    --footer-bg: #2b2b2b;
+    --footer-text: #b5b0a6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--footer-bg);
+    color: #faf8f4;
+    padding: 28px 20px;
+  }
+  header .site-name {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  header .site-name span { color: var(--panel); }
+  header .site-name a { color: #faf8f4; text-decoration: none; }
+  header .tagline {
+    color: var(--footer-text);
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  nav {
+    background: var(--panel);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
+  h1 {
+    color: var(--accent);
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 22px;
+    margin: 36px 0 14px;
+    font-weight: normal;
+  }
+  main p { margin-bottom: 14px; font-size: 17px; }
+  .lead { font-size: 19px; }
+  .case {
+    border: 1px solid var(--line);
+    background: #ffffff;
+    padding: 20px;
+    margin: 22px 0;
+  }
+  .case h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+    font-weight: normal;
+  }
+  .case .step {
+    margin: 14px 0 0 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--panel);
+  }
+  .case .step b { color: var(--accent); font-weight: bold; }
+  .case p { margin-bottom: 8px; font-size: 16px; }
+  .moral {
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-top: 30px;
+  }
+  .cta-block {
+    background: var(--panel);
+    padding: 24px 20px;
+    margin-top: 40px;
+    border-top: 3px solid var(--accent);
+  }
+  .cta-block h2 { margin-top: 0; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #faf8f4;
+    text-decoration: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .btn:hover { background: #6e1d29; }
+  footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 14px;
+    margin-top: 60px;
+  }
+  footer a { color: var(--panel); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="site-name"><a href="index.html">APS<span>-</span>FACTCHECK</a></div>
+  <div class="tagline">Реестр проверок текстов по методу АПС</div>
+</header>
+
+<nav>
+  <a href="index.html">Главная</a>
+  <a href="protokol.html">Протокол</a>
+  <a href="registry/index.html">Реестр проверок</a>
+  <a href="cases.html">Кейсы</a>
+  <a href="about.html">О методе</a>
+  <a href="submit.html">Прислать проверку</a>
+</nav>
+
+<main>
+
+  <h1>Кейсы</h1>
+
+  <p class="lead">Реестр отвечает на вопрос «что верно». Кейсы отвечают на
+  вопрос «как узнали». Здесь разобраны ходы проверки: с чего начали,
+  где застряли, чем закончили. Это жанровая память реестра — алгоритмы,
+  написанные прозой.</p>
+
+  <h2>Кейс первый: рождённый пересказом</h2>
+
+  <div class="case">
+    <p><b>Утверждение:</b> «Науке давно известно, что память человека
+    хранится в одном месте мозга, как файл в папке».</p>
+
+    <p class="step"><b>Шаг 1. Разбор утверждения.</b> Внутри два утверждения:
+    «давно известно» и «хранится в одном месте». Проверять нужно оба,
+    но второе слабее — начнём с него.</p>
+
+    <p class="step"><b>Шаг 2. Поиск якоря.</b> Первоисточник здесь — научная
+    публикация. Ищем не статью «о том, как работает память», а саму
+    работу. Первая же находка ломает утверждение: память распределена,
+    ни один «файл» ни в одной «папке» не лежит.</p>
+
+    <p class="step"><b>Шаг 3. Вердикт.</b> <b>ПРИЗРАК</b>. Утверждение
+    выдумано — точнее, вырощено из старого пересказа, полжива устаревшей
+    на десятки лет. В первоисточнике его нет и не было.</p>
+
+    <p class="moral">Мораль: призраки редко сочиняются с нуля. Чаще это
+    пересказ пересказа пересказа, на каждом витке которого терялись
+    уточнения, пока не осталась одна гладкая неверная фраза.</p>
+  </div>
+
+  <h2>Кейс второй: слово, которого не было</h2>
+
+  <div class="case">
+    <p><b>Утверждение:</b> «Как сказал классик: „…"» — длинная красивая
+    цитата о труде и таланте.</p>
+
+    <p class="step"><b>Шаг 1. Разбор утверждения.</b> Проверяемая часть —
+    сама цитата: дословна ли она и принадлежит ли тому, кому приписана.
+    Красивость цитаты — не аргумент, а помеха: красивые фразы разлетаются
+    быстрее.</p>
+
+    <p class="step"><b>Шаг 2. Поиск якоря.</b> Первоисточник — собрание
+    сочинений: скан или академический текст. Прямой поиск фразы по полному
+    тексту автора даёт ноль совпадений. Дальше проверяем приписываемых
+    соседей по цитатникам — ноль. Фраза появляется только в сборниках
+    цитат «без источника».</p>
+
+    <p class="step"><b>Шаг 3. Вердикт.</b> <b>ПРИЗРАК</b> — с оговоркой:
+    в моём корпусе цитата не найдена, полного собрания под рукой нет.
+    Строгий протокол позволил бы выставить и <b>PENDING</b> — и это было бы
+    честно. Выбор вердикта здесь зависит от того, сколько усилий потрачено
+    на поиск, и об этом честно пишется в записи.</p>
+
+    <p class="moral">Мораль: между ПРИЗРАКОМ и PENDING проходит граница,
+    которую проверяющий проводит сам — и обязан её обозначить. Реестр
+    не прощает уверенности без якоря, в том числе уверенности в опровержении.</p>
+  </div>
+
+  <h2>Кейс третий: якорь, изменивший вердикт</h2>
+
+  <div class="case">
+    <p><b>Утверждение:</b> «Этого события не было — в архивах его нет».</p>
+
+    <p class="step"><b>Шаг 1. Разбор утверждения.</b> Заявление об отсутствии
+    — самый хитрый тип. Проверяющий ищет подтверждение события, но
+    утверждается противоположное. Якорь нужен обеим сторонам.</p>
+
+    <p class="step"><b>Шаг 2. Поиск якоря.</b> Запрос к архивному каталогу
+    даёт находку: документ найден, датирован тем самым годом. Первый
+    якорь получен — в пользу события.</p>
+
+    <p class="step"><b>Шаг 3. Вердикт.</b> <b>CANON</b> — событие
+    подтверждено, «в архивах нет» рассыпается. Но запись содержит
+    примечание: поиск вёлся по одному каталогу; другие архивы не
+    проверялись, потому и не упоминаются.</p>
+
+    <p class="moral">Мораль: якорь меняет вердикт — и честный проверяющий
+    показывает не только результат, но и границы своего поиска. Проверка
+    «отсутствия» требует перевернуть больше камней и сказать, сколько
+    вы перевернули.</p>
+  </div>
+
+  <h2>Что показывают три кейса вместе</h2>
+
+  <p>Первый учит проверять факты, второй — цитаты, третий — заявления
+  об отсутствии. Три типа утверждений закрывают большинство бытовых
+  проверок; остальное — разновидности этих трёх. Если хотите углубиться,
+  прочитайте протокол и попробуйте четвертый кейс — собственный.</p>
+
+  <div class="cta-block">
+    <h2>Четвёртый кейс — ваш</h2>
+    <p>Возьмите утверждение, которое вы давно хотели проверить, и пройдите
+    по шагам. Протокол короткий, статуса три, якорь один.</p>
+    <a class="btn" href="submit.html">Прислать проверку</a>
+  </div>
+
+  <p class="note">Метод разработан в рамках проекта АПС (авторская протокольная проза).
+  Родственный сайт: <a href="https://aps-protokol.ru">aps-protokol.ru</a></p>
+
+</main>
+
+<footer>
+  АПС-ФАКТЧЕК · Реестр проверок по методу АПС · 2026<br>
+  <a href="https://aps-protokol.ru">aps-protokol.ru</a>
+</footer>
+
+</body>
+</html>
